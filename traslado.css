@@ -84,3 +84,7 @@ button.eqp:active{transform:scale(.985)}.eqp+.eqp{margin-top:8px}.eqp .im{width:
 .cats{display:grid;gap:10px}.cat{background:rgba(255,255,255,.96);border:1px solid rgba(13,42,78,.08);border-radius:18px;box-shadow:0 10px 22px -18px rgba(13,42,78,.45);overflow:hidden}.cat>button{appearance:none;border:0;background:none;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px 12px 11px;min-height:76px}.cat .im{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,#eaf6fd,#dceffa)}.cat>button .art-e{width:38px;height:38px}.cat .tt small{display:block;margin-top:5px;font-size:13.5px;color:var(--muted)}.cat>.tips{padding:4px 10px 12px;background:var(--navy-50)}.cat.ab>button{background:var(--navy-50)}
 .login form.lpanel{margin-top:4px}.nopc{margin-top:4px}@media(min-width:1024px){.nopc{display:none}.cats{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.cat.ab{grid-column:1/-1}}
 textarea.mot{font:13px ui-monospace,Menlo,Consolas,monospace}
+
+.todos .lab{display:block;margin:14px 0 6px}.todos .chips{gap:8px}.todos .vchip{min-height:48px}
+.lis.alt li{display:flex;align-items:center;gap:10px;min-height:52px}.lis.alt li>div{flex:1;min-width:0}.lis.alt .acs{display:flex;gap:6px}
+.okm{display:flex;align-items:center;gap:8px;margin-top:12px;padding:12px;border-radius:12px;background:#E5F4EC;color:#14603F;font-weight:600}.okm .i{flex:none}
