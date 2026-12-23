@@ -23,7 +23,7 @@ const D={PLAZO,BAJA,dia,LAB,PROY,GENTE,LUG,EQ,KIT,EST,MOT,CAT,CDE,K,num,fam,mold
 MOLDE:()=>{const x=S.it.find(x=>molde(x.c));return x?EQ[x.c][1]:''},
 resumen(cs){const m=cs.filter(molde),o=cs.filter(c=>!molde(c)),p=[];if(o.length)p.push(o.length>8?o.slice(0,8).join(', ')+` y ${o.length-8} más`:o.join(', '));if(m.length)p.push(`${m.length} ${m.length===1?'molde':'moldes'} (${rangos(m)})`);return p.join(' y ')},
 piezas:n=>n+(n===1?' pieza':' piezas'),
-async trae(){const o=await rpc('app_estado',{p_token:tk,p_version:S?S.version:null});D.cuando=Date.now();D.error='';if(o.igual)return false;if(o.app>5&&lee('tr_app')!==String(o.app)){guarda('tr_app',String(o.app));location.reload()}arma(o);guarda('tr_estado',JSON.stringify({o,t:Date.now()}));return true},
+async trae(){const o=await rpc('app_estado',{p_token:tk,p_version:S?S.version:null});D.cuando=Date.now();D.error='';if(o.igual)return false;if(o.app>6&&lee('tr_app')!==String(o.app)){guarda('tr_app',String(o.app));location.reload()}arma(o);guarda('tr_estado',JSON.stringify({o,t:Date.now()}));return true},
 copia(){try{const g=JSON.parse(lee('tr_estado'));if(g&&g.o){arma(g.o);S.version=null;D.cuando=g.t;return true}}catch(e){}return false},
 async entra(clave,jef,eq){const o=await rpc('app_entrar',{p_clave:clave,...(jef?{p_jefatura:jef,p_equipo:eq}:{})});if(o.token){tk=o.token;guarda('tr_acceso',tk);S=null}return o},
 sale(){tk=null;S=null;guarda('tr_acceso',null);guarda('tr_estado',null)},
