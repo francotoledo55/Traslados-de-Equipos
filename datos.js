@@ -1,6 +1,8 @@
 /* Datos compartidos: todo vive en la base; aquí solo se arma lo que se muestra. */
 {
-const p2=n=>String(n).padStart(2,'0'),dia=n=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),p2(d.getMonth()+1),p2(d.getDate())].join('-')};
+/* si el teléfono tiene mal la fecha, manda la de la base */
+let dz=0;const ajusta=v=>{dz=0;const f=String(v||'').split('/')[1];if(/^\d{4}-\d\d-\d\d$/.test(f||''))dz=Math.round((new Date(f+'T12:00')-new Date(dia(0)+'T12:00'))/864e5)};
+const p2=n=>String(n).padStart(2,'0'),dia=n=>{const d=new Date();d.setDate(d.getDate()+n+dz);return [d.getFullYear(),p2(d.getMonth()+1),p2(d.getDate())].join('-')};
 const LAB='Laboratorio',PROY=[],GENTE={},LUG={},EQ={},C=window.CONFIG,guarda=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}},lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const rango=(a,b)=>{const o=[];for(let i=a.charCodeAt(1);i<=b.charCodeAt(1);i++)o.push(a[0]+String.fromCharCode(i));return o};
 const TAM=[...rango('AA','AW'),'EM','EN','EO','EP'],BAN=[...rango('BZ','CF'),'EI','EJ','EK'];
@@ -16,14 +18,14 @@ const rpc=async(f,b,ms=20000)=>{const a=new AbortController(),t=setTimeout(()=>a
 const arma=o=>{PROY.splice(0,PROY.length);for(const x of[GENTE,LUG,EQ])for(const k in x)delete x[k];(o.lug||[]).forEach(([n,c,t])=>{PROY.push(n);LUG[n]={c,t}});Object.assign(GENTE,o.pers||{});ix={};
  const hoy=dia(0),its=(o.it||[]).map(x=>{const y={c:x.c,e:x.e,r:x.r||'',l:x.l||LAB,lim:x.lim,mot:x.mot,fb:x.fb,sal:x.sal};EQ[x.c]=[ICO[x.f]||'caja',o.fam[x.f]||x.f,x.cal?Math.round((new Date(x.cal+'T12:00')-new Date(hoy+'T12:00'))/864e5):undefined,x.d||''];ix[x.c]=y;return y});
  const sal=(o.sal||[]).map(s=>{const z={id:s.id,t:s.t,r:s.r,l:s.l,cs:[],fin:{}};s.cs.forEach(([c,cer,tr])=>{const cad=(tr||[]).map(([r,l,t])=>({r,l,t}));z.cs.push(c);if(!EQ[c])EQ[c]=['caja',o.fam[fam(c)]||c,undefined,''];if(ix[c]&&ix[c].sal===s.id)ix[c].cad=cad;else z.fin[c]={cad,t:cer}});return z});
- S={it:its,sal,casos:o.casos||[],actas:(o.actas||[]).map(a=>({...a,bien:a.bien||[],da:a.da||[],fa:a.fa||[]})),log:(o.log||[]).map(m=>({...m,c:m.c||[]})),hs:o.hs||[],prop:{p:(o.prop||{}).p||[],l:(o.prop||{}).l||[],e:(o.prop||{}).e||[]},tip:o.tip||[],yo:o.yo||'',desp:o.desp||[],dp:(o.dp||[]).map(x=>({...x,fa:x.fa||[],so:x.so||[],cs:x.cs||[]})),rol:o.rol,enlace:o.enlace,version:o.version,rq:rec('tr_rq',GENTE),rp:rec('tr_rp',LUG)};S.casos.forEach(c=>c.cs=c.cs||[]);
+ S={it:its,sal,casos:o.casos||[],actas:(o.actas||[]).map(a=>({...a,bien:a.bien||[],da:a.da||[],fa:a.fa||[]})),log:(o.log||[]).map(m=>({...m,c:m.c||[]})),hs:o.hs||[],prop:{p:(o.prop||{}).p||[],l:(o.prop||{}).l||[],e:(o.prop||{}).e||[]},tip:o.tip||[],yo:o.yo||'',desp:o.desp||[],dp:(o.dp||[]).map(x=>({...x,fa:x.fa||[],so:x.so||[],cs:x.cs||[]})),rol:o.rol,ap:o.ap,com:o.com,tels:o.tels||[],enlace:o.enlace,version:o.version,rq:rec('tr_rq',GENTE),rp:rec('tr_rp',LUG)};S.casos.forEach(c=>c.cs=c.cs||[]);
  Object.keys(S.log.length?{}:{});return S};
 const rec=(k,en)=>{let a=[];try{a=JSON.parse(lee(k)||'[]')}catch(e){}a=a.filter(x=>x in en);return a.slice(0,4)};
 const D={PLAZO,BAJA,dia,LAB,PROY,GENTE,LUG,EQ,KIT,EST,MOT,CAT,CDE,K,num,fam,molde,it,rangos,Red,Acceso,cuando:0,error:'',get S(){return S},get dentro(){return!!tk},hid:null,get h(){return S&&S.hs.find(h=>h.id===D.hid)||null},
 MOLDE:()=>{const x=S.it.find(x=>molde(x.c));return x?EQ[x.c][1]:''},
 resumen(cs){const m=cs.filter(molde),o=cs.filter(c=>!molde(c)),p=[];if(o.length)p.push(o.length>8?o.slice(0,8).join(', ')+` y ${o.length-8} más`:o.join(', '));if(m.length)p.push(`${m.length} ${m.length===1?'molde':'moldes'} (${rangos(m)})`);return p.join(' y ')},
 piezas:n=>n+(n===1?' pieza':' piezas'),
-async trae(){const o=await rpc('app_estado',{p_token:tk,p_version:S?S.version:null});D.cuando=Date.now();D.error='';if(o.igual)return false;if(o.app>6&&lee('tr_app')!==String(o.app)){guarda('tr_app',String(o.app));location.reload()}arma(o);guarda('tr_estado',JSON.stringify({o,t:Date.now()}));return true},
+async trae(){const o=await rpc('app_estado',{p_token:tk,p_version:S?S.version:null});D.cuando=Date.now();D.error='';if(o.igual)return false;if(o.app>7&&lee('tr_app')!==String(o.app)){guarda('tr_app',String(o.app));location.reload()}ajusta(o.version);arma(o);guarda('tr_estado',JSON.stringify({o,t:Date.now()}));return true},
 copia(){try{const g=JSON.parse(lee('tr_estado'));if(g&&g.o){arma(g.o);S.version=null;D.cuando=g.t;return true}}catch(e){}return false},
 async entra(clave,jef,eq){const o=await rpc('app_entrar',{p_clave:clave,...(jef?{p_jefatura:jef,p_equipo:eq}:{})});if(o.token){tk=o.token;guarda('tr_acceso',tk);S=null}return o},
 sale(){tk=null;S=null;guarda('tr_acceso',null);guarda('tr_estado',null)},
