@@ -108,3 +108,4 @@ textarea.mot{font:13px ui-monospace,Menlo,Consolas,monospace}
 .leer{background:#fff;border:2px solid var(--navy);color:var(--navy)}.leer .bi{background:var(--navy);color:#fff}
 .btn-navy.btn-new .bt small{color:#C5D5E5}.btn-navy.btn-new .bi{background:rgba(255,255,255,.14)}.leer .bt small{color:var(--muted)}
 .pis{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pis:empty{display:none}.pill.busp{background:var(--gold-50);color:#5e4a0a}
+.cuan{font:700 24px Lexend,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}.ran{display:flex;gap:8px;margin-bottom:10px}.ran input{flex:1;min-width:0}.kits button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
