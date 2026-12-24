@@ -35,3 +35,14 @@ body::before{background:radial-gradient(340px 300px at 96% 4%,rgba(0,174,239,.5)
 main{padding-bottom:calc(140px + var(--safe-b))}.toast{bottom:calc(104px + var(--safe-b))}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav,.foot,.sheet{background:#fff}.top{background:var(--navy)}.toast{background:var(--navy)}}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.card,.tip,.cat,.lug,.eqp,.mo,.tickb,.acta,.nav,.foot,.sheet,.lpanel,.btn-line,.leer{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}.top,.toast{background:var(--navy);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* compacto en el teléfono: menos aire, mismos tamaños de toque (44 px) */
+@media(max-width:1023px){
+main{padding-top:12px}
+.hero{padding:12px 14px 14px;border-radius:22px}.hero h2{font-size:20px;max-width:none;margin:0}.hero .hd{margin:0}.hero .hx p{display:none}.hero .art{width:74px}.hero .chips{gap:6px;margin-top:8px;flex-wrap:wrap}.hero .chips .search{min-height:46px}
+.hchip{flex:1 1 auto;min-width:0;padding:6px 7px;gap:5px;min-height:46px}.hchip .i{width:17px;height:17px;flex:none}.hchip small{font-size:12.5px;white-space:nowrap;letter-spacing:-.01em}.hchip b{font-size:16px}
+
+.card{padding:13px 14px;border-radius:18px}.mio h2{font-size:17px}
+.btn-new{min-height:62px;padding-top:8px;padding-bottom:8px}.duo .btn{min-height:50px}
+.foot{padding-top:8px}
+.sug>div{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:6px 8px}.sug b{font-size:14.5px}.sug .d{font-size:13.5px}
+}
