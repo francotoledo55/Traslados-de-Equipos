@@ -27,7 +27,7 @@ const arma=o=>{PROY.splice(0,PROY.length);for(const x of[GENTE,LUG,EQ])for(const
 const rec=(k,en)=>{let a=[];try{a=JSON.parse(lee(k)||'[]')}catch(e){}a=a.filter(x=>x in en);return a.slice(0,4)};
 const D={PLAZO,BAJA,dia,LAB,PROY,GENTE,LUG,EQ,KIT,EST,MOT,CAT,CDE,K,num,fam,molde,it,rangos,Red,Acceso,cuando:0,error:'',get S(){return S},get dentro(){return!!tk},hid:null,get h(){return S&&S.hs.find(h=>h.id===D.hid)||null},
 MOLDE:()=>{const x=S.it.find(x=>molde(x.c));return x?EQ[x.c][1]:''},
-resumen(cs){const m=cs.filter(molde),o=cs.filter(c=>!molde(c)),p=[];if(o.length)p.push(o.length>8?o.slice(0,8).join(', ')+` y ${o.length-8} más`:o.join(', '));if(m.length)p.push(`${m.length} ${m.length===1?'molde':'moldes'} (${rangos(m)})`);return p.join(' y ')},
+resumen(cs,todo){const m=cs.filter(molde),o=cs.filter(c=>!molde(c)),p=[];if(o.length)p.push(o.length>8&&todo!==true?o.slice(0,8).join(', ')+` y ${o.length-8} más`:o.join(', '));if(m.length)p.push(`${m.length} ${m.length===1?'molde':'moldes'} (${rangos(m)})`);return p.join(' y ')},
 piezas:n=>n+(n===1?' equipo':' equipos'),
 async trae(){const o=await rpc('app_estado',{p_token:tk,p_version:S?S.version:null});D.cuando=Date.now();D.error='';if(o.igual)return false;if(o.app>9&&lee('tr_app')!==String(o.app)){guarda('tr_app',String(o.app));location.reload()}ajusta(o.version);arma(o);guarda('tr_estado',JSON.stringify({o,t:Date.now()}));return true},
 copia(){try{const g=JSON.parse(lee('tr_estado'));if(g&&g.o){arma(g.o);S.version=null;D.cuando=g.t;return true}}catch(e){}return false},
