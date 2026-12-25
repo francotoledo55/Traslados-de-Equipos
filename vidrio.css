@@ -84,13 +84,15 @@ main{padding-top:12px}
 .pasos{margin:12px 0 0;padding-left:20px;font-size:14.5px;line-height:1.45;color:#46586e}.pasos li{margin-bottom:6px}
 .cods .cvi{margin-left:7px;padding-left:7px;border-left:1.5px solid currentColor;color:var(--vencida,#A3126B);font:600 12.5px/1.2 var(--f-head);white-space:nowrap}
 
-/* filtro de Equipos: una franja a todo el ancho; cantidad arriba, estado abajo */
-.filw{display:flex;flex-wrap:wrap;gap:1px;margin-top:2px;border-radius:16px;overflow:hidden;background:var(--line);border:1px solid var(--line)}
-.filw button{appearance:none;border:0;margin:0;flex:1 0 calc(100%/var(--n) - 1px);min-width:0;min-height:48px;padding:5px 3px;background:#fbfdff;color:var(--ink);font:600 12px/1.15 var(--f-body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background-color .14s ease-out}
-.filw button b{font:700 16px/1.1 var(--f-body);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
-.filw button b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-.filw button.sinc b::before{background:none;border:1.5px dashed currentColor}
-.filw button:active{background:#e3ecf6}
-.filw button[aria-pressed=true]{background:var(--navy);color:#fff}
-.filw button:focus-visible{outline:3px solid var(--cyan,#00AEEF);outline-offset:-3px}
+/* filtro de Equipos: pestañas discretas; la elegida se marca con una línea de su color */
+.filw{display:flex;flex-wrap:wrap;margin:0;border-bottom:1px solid rgba(13,42,78,.12)}
+.filw button{appearance:none;position:relative;border:0;margin:0;background:none;flex:1 0 calc(100%/var(--n));min-width:0;min-height:46px;padding:5px 2px 7px;color:#4a5b70;font:500 12px/1.15 var(--f-body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.filw button b{font:600 15px/1.1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--navy);display:flex;align-items:center;gap:5px}
+.filw button b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.filw button.sinc{--c:#5a7796}.filw button.sinc b::before{background:none;border:1.5px dashed var(--c)}
+.filw button::after{content:"";position:absolute;left:14%;right:14%;bottom:-1px;height:2.5px;border-radius:2px;background:var(--c);opacity:0;transition:opacity .14s ease-out}
+.filw button[aria-pressed=true]{color:var(--navy);font-weight:600}.filw button[aria-pressed=true] b{font-weight:700}
+.filw button[aria-pressed=true]::after{opacity:1}
+.filw button:active{opacity:.6}
+.filw button:focus-visible{outline:2px solid var(--cyan,#00AEEF);outline-offset:-2px;border-radius:8px}
 @media(min-width:1024px){.filw button{flex:1 1 0}}
