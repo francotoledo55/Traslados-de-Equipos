@@ -84,18 +84,22 @@ main{padding-top:12px}
 .pasos{margin:12px 0 0;padding-left:20px;font-size:14.5px;line-height:1.45;color:#46586e}.pasos li{margin-bottom:6px}
 .cods .cvi{margin-left:7px;padding-left:7px;border-left:1.5px solid currentColor;color:var(--vencida,#A3126B);font:600 12.5px/1.2 var(--f-head);white-space:nowrap}
 
-/* filtro de Equipos: pestañas discretas; la elegida se marca con una línea de su color */
-.filw{display:flex;flex-wrap:wrap;margin:0;border-bottom:1px solid rgba(13,42,78,.12)}
-.filw button{appearance:none;position:relative;border:0;margin:0;background:none;flex:1 0 calc(100%/var(--n));min-width:0;min-height:46px;padding:5px 2px 7px;color:#4a5b70;font:500 12px/1.15 var(--f-body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.filw button b{font:600 15px/1.1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--navy);display:flex;align-items:center;gap:5px}
-.filw button b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
-.filw button.sinc{--c:#5a7796}.filw button.sinc b::before{background:none;border:1.5px dashed var(--c)}
-.filw button::after{content:"";position:absolute;left:14%;right:14%;bottom:-1px;height:2.5px;border-radius:2px;background:var(--c);opacity:0;transition:opacity .14s ease-out}
-.filw button[aria-pressed=true]{color:var(--navy);font-weight:600}.filw button[aria-pressed=true] b{font-weight:700}
-.filw button[aria-pressed=true]::after{opacity:1}
-.filw button:active{opacity:.6}
-.filw button:focus-visible{outline:2px solid var(--cyan,#00AEEF);outline-offset:-2px;border-radius:8px}
-@media(min-width:1024px){.filw button{flex:1 1 0}}
+/* filtro de Equipos: una sola fila, siempre; el elegido se marca con una línea de su color */
+.filw{display:flex;margin:0;border-bottom:1px solid rgba(13,42,78,.12)}
+.filw button,.fot{appearance:none;position:relative;border:0;margin:0;background:none;flex:1 1 auto;min-width:0;min-height:46px;padding:5px 2px 7px;color:#4a5b70;font:500 12px/1.15 var(--f-body);white-space:nowrap;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.filw b{font:600 15px/1.1 var(--f-body);font-variant-numeric:tabular-nums;color:var(--navy);display:flex;align-items:center;gap:5px}
+.filw button b::before,.fot.on b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.filw .sinc{--c:#5a7796}.filw .sinc b::before{background:none;border:1.5px dashed var(--c)}
+.filw button::after,.fot::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:2.5px;border-radius:2px;background:var(--c);opacity:0;transition:opacity .14s ease-out}
+.filw button[aria-pressed=true],.fot.on{color:var(--navy);font-weight:600}.filw button[aria-pressed=true] b,.fot.on b{font-weight:700}
+.filw button[aria-pressed=true]::after,.fot.on::after{opacity:1}
+.filw button:active,.fot:active{opacity:.6}
+.filw button:focus-visible,.fot:focus-within{outline:2px solid var(--cyan,#00AEEF);outline-offset:-2px;border-radius:8px}
+.fot span{display:flex;align-items:center;gap:2px}.fot .i{width:12px;height:12px;transform:rotate(90deg)}
+.fot select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+@media(max-width:1023px){.filw.me .ot{display:none}}
+@media(min-width:1024px){.filw button{flex:1 1 0}.fot{display:none}}
+@media(max-width:350px){.filw button,.fot{font-size:11px;padding-left:1px;padding-right:1px}}
 /* todos los filtros con el mismo estilo discreto: texto sobre línea fina, elegido con línea de color */
 .seg2{gap:0;padding:0;margin-top:4px;border-radius:0;background:none;border-bottom:1px solid rgba(13,42,78,.12)}
 .seg2 button{position:relative;min-height:44px;border-radius:0;font:500 14px/1.2 var(--f-body);color:#4a5b70}
