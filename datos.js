@@ -26,7 +26,7 @@ const arma=o=>{const nl=(o.log||[]).length,na=(o.actas||[]).length;o={...o,log:s
  const hoy=dia(0),its=(o.it||[]).map(x=>{const y={c:x.c,e:x.e,r:x.r||'',l:x.l||LAB,lim:x.lim,mot:x.mot,fb:x.fb,sal:x.sal};EQ[x.c]=[ICO[x.f]||'cajamet',nomb(x.f,o.fam[x.f]),x.cal?Math.round((new Date(x.cal+'T12:00')-new Date(hoy+'T12:00'))/864e5):undefined,deta(x.f,o.fam[x.f],x.d)];ix[x.c]=y;return y});
  const sal=(o.sal||[]).map(s=>{const z={id:s.id,t:s.t,r:s.r,l:s.l,cs:[],fin:{}};s.cs.forEach(([c,cer,tr])=>{const cad=(tr||[]).map(([r,l,t])=>({r,l,t}));z.cs.push(c);if(!EQ[c])EQ[c]=['cajamet',nomb(fam(c),o.fam[fam(c)]||c),undefined,''];if(ix[c]&&ix[c].sal===s.id)ix[c].cad=cad;else z.fin[c]={cad,t:cer}});return z});
  const nom={};for(const f in o.fam)nom[f]=nomb(f,o.fam[f]);[...sal.flatMap(s=>s.cs),...(o.hs||[]).flatMap(h=>h.cs),...(o.log||[]).flatMap(m=>m.c||[]),...(o.actas||[]).flatMap(a=>[...(a.bien||[]),...(a.fa||[]),...(a.da||[]).map(x=>x[0])])].forEach(c=>{if(sc(c)&&!EQ[c])EQ[c]=[ICO[fam(c)]||'cajamet',nom[fam(c)]||c,undefined,'']});
- S={it:its.filter(x=>!(sc(x.c)&&x.e==='disp')),nom,scf:o.sc||[],sal,casos:o.casos||[],actas:(o.actas||[]).map(a=>({...a,bien:a.bien||[],da:a.da||[],fa:a.fa||[]})),log:(o.log||[]).map(m=>({...m,c:m.c||[]})),hs:o.hs||[],prop:{p:(o.prop||{}).p||[],l:(o.prop||{}).l||[],e:(o.prop||{}).e||[]},tip:o.tip||[],yo:o.yo||'',desp:o.desp||[],dp:(o.dp||[]).map(x=>({...x,fa:x.fa||[],so:x.so||[],cs:x.cs||[]})),rol:o.rol,ap:o.ap,com:o.com,tels:o.tels||[],enlace:o.enlace,version:o.version,lleno:{mov:nl>=1500,act:na>=300},rq:rec('tr_rq',GENTE),rp:rec('tr_rp',LUG)};S.casos.forEach(c=>c.cs=c.cs||[]);
+ S={it:its.filter(x=>!(sc(x.c)&&x.e==='disp')),nom,scf:o.sc||[],sal,casos:o.casos||[],actas:(o.actas||[]).map(a=>({...a,bien:a.bien||[],da:a.da||[],fa:a.fa||[]})),log:(o.log||[]).map(m=>({...m,c:m.c||[]})),hs:o.hs||[],prop:{p:(o.prop||{}).p||[],l:(o.prop||{}).l||[],e:(o.prop||{}).e||[]},tip:o.tip||[],yo:o.yo||'',desp:o.desp||[],dp:(o.dp||[]).map(x=>({...x,fa:x.fa||[],so:x.so||[],cs:x.cs||[]})),rol:o.rol,ap:o.ap,com:o.com,tels:o.tels||[],enlace:o.enlace,resp:+o.resp||0,version:o.version,lleno:{mov:nl>=1500,act:na>=300},rq:rec('tr_rq',GENTE),rp:rec('tr_rp',LUG)};S.casos.forEach(c=>c.cs=c.cs||[]);
  Object.keys(S.log.length?{}:{});return S};
 const rec=(k,en)=>{let a=[];try{a=JSON.parse(lee(k)||'[]')}catch(e){}a=a.filter(x=>x in en);return a.slice(0,4)};
 const D={sc,cod,corto,deMol,
@@ -53,6 +53,8 @@ reparto(s){const nodo=r=>({r,todo:[],aqui:{},lab:[],bus:[],baja:[],kids:{}}),R=n
 paso:r=>S.it.filter(x=>x.cad&&x.r!==r&&x.e!=='baja'&&x.cad.some(k=>k.r===r)),
 desde:x=>x.cad&&x.cad.length?x.cad[x.cad.length-1].t:0,
 vence:c=>EQ[c][2]!==undefined&&EQ[c][2]<0,fuera:x=>x.e==='diario'||x.e==='obra'||x.e==='revision'&&!!x.r,
+/* salió vigente y se venció estando fuera: conserva su estado y se señala aparte */
+cv:x=>D.fuera(x)&&D.vence(x.c),
 est:x=>D.fuera(x)&&x.lim&&x.lim<dia(0)?'atraso':x.e==='disp'&&D.vence(x.c)?'vencida':x.e,
 listo:c=>D.est(it(c))==='disp'&&!D.enHs(c),enHs:c=>S.hs.find(h=>h.cs.includes(c)),
 /* un código solo puede estar cargado una vez: por qué no se puede agregar, quién lo tiene y dónde */

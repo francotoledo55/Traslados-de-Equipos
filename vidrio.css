@@ -79,3 +79,7 @@ main{padding-top:12px}
 .isc{width:17px;height:17px;vertical-align:-3px;margin-right:6px;color:inherit}.qm.sinc .isc{color:var(--navy);width:17px;height:17px;margin-right:4px}.cods button .isc{margin:0 5px 0 0;color:var(--navy)}
 /* teléfonos angostos o con letra ampliada */
 @media(max-width:350px){.duo .btn{padding-left:8px;padding-right:8px;font-size:14px;gap:6px;min-width:0}.duo .btn .i{width:17px;height:17px}.seg2 button{padding-left:4px;padding-right:4px;font-size:13px;min-width:0}}
+/* calibración vencida estando fuera del laboratorio */
+.cvv,.pill.venp{display:inline-block;padding:3px 9px;border-radius:9px;background:#fff;color:var(--vencida,#A3126B);border:1.5px solid currentColor;font:600 12.5px/1.2 var(--f-head)}.cods .cvv{align-self:center}
+.pasos{margin:12px 0 0;padding-left:20px;font-size:14.5px;line-height:1.45;color:#46586e}.pasos li{margin-bottom:6px}
+.cods .cvi{margin-left:7px;padding-left:7px;border-left:1.5px solid currentColor;color:var(--vencida,#A3126B);font:600 12.5px/1.2 var(--f-head);white-space:nowrap}
