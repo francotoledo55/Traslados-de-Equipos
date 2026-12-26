@@ -134,3 +134,9 @@ main{padding-top:12px}
 .rsi{display:inline-block;font:600 12px/1.2 var(--f-body);padding:3px 7px;border-radius:8px}
 .rtw{overflow-x:auto;border-radius:14px;margin-top:8px}.rtg{margin:0;font-size:12.5px;border-radius:14px}.rtg td,.rtg th{padding:7px 7px;border-right:1px solid #e6ecf3;vertical-align:middle}.rtg thead tr:first-child th{color:#fff;text-align:center;font-size:13px}.rtg thead tr:nth-child(2) th{background:#E9EEF5;color:var(--navy)}
 @media(max-width:350px){.hb2 .fsel select,.hb2 .fsel.on select{font-size:14px;padding-left:10px;padding-right:22px}.hb2 .fsel small,.hb2 .fsel.on small{left:10px}.hb2 .fsel .i{right:5px}.hbt button{padding:0 9px}}
+/* movimientos: qué pasó, quién, de dónde a dónde */
+.mo .mh b{white-space:nowrap}.mz{font:600 12px/1.2 var(--f-body)!important;padding:3px 8px;border-radius:8px;background:#E5EAFB;color:#2F4BB3!important}.anul .mz{background:#E4E8ED;color:#3E4C5C!important}
+.mq{display:block;margin-top:3px;font:600 15.5px/1.3 var(--f-head);color:var(--navy)}
+.mr{display:block;margin-top:1px;font:400 14.5px/1.35 var(--f-body);color:#31465e}
+.mnt{display:block;margin-top:2px;font:400 13.5px/1.35 var(--f-body);color:#4a5b70}.mo p b{font-weight:600;color:var(--navy)}
+.anul .mi{background:#E4E8ED;color:#3E4C5C}.anul .mh b,.anul .mq,.anul .mr{color:#5a6b80}.dia header b{white-space:nowrap}

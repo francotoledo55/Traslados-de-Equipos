@@ -106,7 +106,7 @@ function tablas_(d) {
   d.movimiento_piezas.forEach(x => { (piezas[x.movimiento_id] = piezas[x.movimiento_id] || []).push(x.codigo); });
   d.despachos.forEach(x => { conf[x.num] = x.estado; });
   const E = { disp: 'Disponible', diario: 'Uso diario', obra: 'Asignado', revision: 'En revisión', calib: 'En calibración', aclarar: 'No localizado', baja: 'Dado de baja' };
-  const M = { salida: 'Salida', mover: 'Reubicación', entrada: 'Devolución', traspaso: 'Transferencia', falta: 'No localizado', hallado: 'Localizado', baja: 'Dado de baja', alta: 'Alta', visto: 'Verificación de ubicación', dano: 'Con daño', inicial: 'Carga inicial', cierre: 'Regularización' };
+  const M = { salida: 'Salida', mover: 'Reubicación', entrada: 'Devolución', traspaso: 'Transferencia', falta: 'No localizado', hallado: 'Localizado', baja: 'Dado de baja', alta: 'Alta', visto: 'Verificación de ubicación', dano: 'Con daño', inicial: 'Carga inicial', cierre: 'Corrección de registro' };
   const lista = a => { const s = (a || []).filter(c => /-S\\d{3}$/.test(c)).length, c = (a || []).filter(c => !/-S\\d{3}$/.test(c)).sort().map(sin); return c.concat(s ? [s + ' sin código visible'] : []).join(', '); };
   const cs = d.actas.map(x => [x.num, x.t, x.de, x.a, x.lugar, x.bien, x.danadas, x.faltan, x.motivo]).concat(d.traspasos.filter(x => x.estado === 'confirmado' && !x.lab && x.num).map(x => [x.num, x.cerrado, x.de, x.a, x.lugar, x.bien, x.danadas, x.faltan, x.motivo]));
   return {
