@@ -13,7 +13,7 @@ const CAT={'Moldes y bastidores':['K','EB','EH','S','Q','DL','L','N','W','X'],'C
 const NOM={B:['Celda de carga','Celda de carga'],DH:['Vernier','Vernier'],EG:['Regla metálica','Regla metálica'],DL:['Molde para peso volumétrico','Molde para peso volum'],J:['Equipo de revenimiento (cono, varilla, placa y cucharón)']};
 const plano=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase(),nomb=(f,o)=>NOM[f]?NOM[f][0]:o||f,deta=(f,o,d)=>NOM[f]&&NOM[f][1]&&!plano(d).startsWith(plano(NOM[f][1]))?[o,d].filter(Boolean).join(', '):String(d||'').replace(/(^|, )-+(?=,|$)/g,'').replace(/^, /,'');
 const EST={disp:'Disponible',diario:'Uso diario',obra:'Asignado',atraso:'Fuera de plazo',revision:'En revisión',vencida:'Calibración vencida',calib:'En calibración',aclarar:'No localizado',baja:'Dado de baja'},PLAZO=5,BAJA=['Extravío','Deterioro','Robo','Otro'],MOT=['Extravío','Permanece en otro proyecto','No salió del laboratorio','Causa no determinada'];
-let S=null,ix={},ult={},tk=lee('tr_acceso');
+let S=null,cu={},ix={},ult={},tk=lee('tr_acceso');
 const fam=c=>c.split('-')[0],num=c=>c.split('-')[1],molde=c=>fam(c)==='K',it=c=>ix[c],sc=c=>/-S\d{3}$/.test(c),cod=c=>sc(c)?'Sin código visible':c,K=n=>'K-'+String(n).padStart(3,'0');
 /* unidades sin código visible: solo cuentan; su lugar interno nunca se muestra */
 const corto=f=>S&&S.nom[f]?S.nom[f].replace(/ \(.*\)$/,''):f,deMol=cs=>{const n=cs.filter(sc).length;return[rangos(cs),n?`${n} sin código visible`:''].filter(Boolean).join(' y ')};
@@ -33,8 +33,10 @@ const D={sc,cod,corto,deMol,
 /* con unidades sin código afuera se sabe cuántas faltan, no cuáles: se descuentan de lo disponible */
 scs:(f,afuera)=>Object.values(ix).filter(x=>sc(x.c)&&fam(x.c)===f&&(!afuera||x.e!=='disp')).length,
 hay:f=>S.it.filter(x=>fam(x.c)===f&&!sc(x.c)&&D.listo(x.c)).length-D.scs(f),
-disp(xs){const g={},t={};xs.forEach(x=>{if(D.est(x)==='disp')g[fam(x.c)]=(g[fam(x.c)]||0)+1});S.it.forEach(x=>{if(D.est(x)==='disp')t[fam(x.c)]=(t[fam(x.c)]||0)+1});return Object.keys(g).reduce((a,f)=>a+(g[f]===t[f]?Math.max(0,g[f]-D.scs(f,1)):g[f]),0)},
-total:xs=>xs.filter(x=>x.e!=='baja'&&!sc(x.c)).length-[...new Set(xs.map(x=>fam(x.c)))].reduce((a,f)=>a+Object.values(ix).filter(x=>sc(x.c)&&fam(x.c)===f&&x.e==='baja').length,0),
+/* cuentas por familia: se hacen una vez por estado recibido y día, no en cada tarjeta */
+cta(){const h=dia(0);if(cu.S===S&&cu.h===h)return cu;const t={},a={},b={};S.it.forEach(x=>{if(D.est(x)==='disp'){const f=fam(x.c);t[f]=(t[f]||0)+1}});for(const c in ix){const x=ix[c];if(!sc(c))continue;const f=fam(c);if(x.e!=='disp')a[f]=(a[f]||0)+1;if(x.e==='baja')b[f]=(b[f]||0)+1}return cu={S,h,t,a,b}},
+disp(xs){const g={},{t,a:sf}=D.cta();xs.forEach(x=>{if(D.est(x)==='disp'){const f=fam(x.c);g[f]=(g[f]||0)+1}});return Object.keys(g).reduce((a,f)=>a+(g[f]===t[f]?Math.max(0,g[f]-(sf[f]||0)):g[f]),0)},
+total:xs=>{const{b}=D.cta();return xs.filter(x=>x.e!=='baja'&&!sc(x.c)).length-[...new Set(xs.map(x=>fam(x.c)))].reduce((a,f)=>a+(b[f]||0),0)},
 PLAZO,BAJA,dia,LAB,PROY,GENTE,LUG,EQ,EST,MOT,CAT,CIM,CDE,K,num,fam,molde,it,rangos,Red,Acceso,cuando:0,error:'',get S(){return S},get dentro(){return!!tk},hid:null,get h(){return S&&S.hs.find(h=>h.id===D.hid)||null},
 MOLDE:()=>{const x=S.it.find(x=>molde(x.c));return x?EQ[x.c][1]:''},
 resumen(cs,todo){const m=cs.filter(molde),o=cs.filter(c=>!molde(c)&&!sc(c)),p=[],g={};cs.forEach(c=>{if(sc(c)&&!molde(c))g[fam(c)]=(g[fam(c)]||0)+1});if(o.length)p.push(o.length>8&&todo!==true?o.slice(0,8).join(', ')+` y ${o.length-8} más`:o.join(', '));for(const f in g)p.push(`${corto(f)}: ${g[f]} sin código visible`);if(m.length)p.push(`${m.length} ${m.length===1?'molde':'moldes'} `+(m.every(sc)?'sin código visible':`(${deMol(m)})`));if(p.length>2)return p.slice(0,-1).join(', ')+' y '+p.at(-1);return p.join(' y ')},
