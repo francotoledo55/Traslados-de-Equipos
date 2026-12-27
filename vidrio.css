@@ -184,3 +184,4 @@ main{padding-top:12px}
 :root{--inter:#7A1238}.inter{--c:var(--inter)}.cods .cvi.inter,.don .inter{color:var(--inter)}.don .inter{font-weight:600}.avint{border-color:var(--inter);color:var(--inter);background:#FBF1F4;margin:10px 0}.cah{font:600 14.5px/1.2 var(--f-head);color:var(--navy);margin:14px 0 -4px}.cdos>div+div{margin-top:14px;border-top:1px solid var(--line)}
 @media(min-width:1024px){.cdos{display:grid;grid-template-columns:1fr 1fr;gap:28px}.cdos>div+div{margin-top:0;border-top:0}}
 .hue div{min-height:34px}
+.cdg{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px;font-size:14px}.cdg b{font:700 28px/1.1 var(--f-head);letter-spacing:.16em;font-variant-numeric:tabular-nums;color:var(--navy)}.cdi input{font:700 28px/1.1 var(--f-head);letter-spacing:.3em;text-align:center;font-variant-numeric:tabular-nums}.pdt{flex-wrap:wrap}.queue.pdt>div{flex:1 1 calc(100% - 40px)}.pdt>.btn{flex:1 1 100%}
