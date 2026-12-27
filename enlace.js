@@ -38,8 +38,12 @@ function enlazarTraslados() {
       return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : '';
     };
     const I = tabla('Inventario de equipos'), E = tabla('Equipos'), F = tabla('Familias de inventario'), P = tabla('Proyectos'), G = tabla('Personal de proyectos');
-    const vence = {};
-    E.v.slice(1).forEach(f => { vence[txt(f[E.i('Código')])] = fecha(f[E.i('Próxima calibración')]); });
+    const vence = {}, inter = {};
+    E.v.slice(1).forEach(f => {
+      const c = txt(f[E.i('Código')]);
+      vence[c] = fecha(f[E.i('Próxima calibración')]);
+      inter[c] = txt(f[E.i('Requiere calibración intermedia')]) === 'Sí' ? fecha(f[E.i('Verificación intermedia')]) : '';
+    });
     const nomFam = {};
     F.v.slice(1).forEach(f => { nomFam[txt(f[F.i('Familia')])] = txt(f[F.i('Descripción')]); });
     const datos = f => {
@@ -47,7 +51,7 @@ function enlazarTraslados() {
       return [d !== nomFam[fam] ? d : '', txt(f[I.i('Marca')]), txt(f[I.i('Modelo')]), s && s !== 'N/A' ? 'serie ' + s : ''].filter(x => x && x !== 'N/A').join(', ');
     };
     const cuerpo = {
-      equipos: I.v.slice(1).filter(f => txt(f[I.i('Código')])).map(f => { const c = txt(f[I.i('Código')]); return [c, txt(f[I.i('Familia')]), datos(f), vence[c] || '', txt(f[I.i('Estado')]), txt(f[I.i('Proyecto')])]; }),
+      equipos: I.v.slice(1).filter(f => txt(f[I.i('Código')])).map(f => { const c = txt(f[I.i('Código')]); return [c, txt(f[I.i('Familia')]), datos(f), vence[c] || '', txt(f[I.i('Estado')]), txt(f[I.i('Proyecto')]), inter[c] || '']; }),
       familias: Object.keys(nomFam).filter(k => k).map(k => [k, nomFam[k]]),
       proyectos: P.v.slice(1).map(f => [txt(f[P.i('Código')]), txt(f[P.i('Nombre')]), txt(f[P.i('Activo')])]),
       personal: G.v.slice(1).map(f => [txt(f[G.i('Nombre')]), txt(f[G.i('Cargo')]), txt(f[G.i('Activo')])])
