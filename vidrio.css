@@ -192,3 +192,10 @@ h1,h2,h3{text-wrap:pretty}
 #app .search:focus-within,.hb2 .search:focus-within{box-shadow:inset 0 0 0 2.5px var(--cyan-600,#00749E)}.search input{align-self:stretch;min-height:44px}
 main:focus,.sheet:focus,.escan>:focus{outline:0}.hbt button{min-width:44px}
 img[width="655"]{width:auto}
+
+/* certificado pendiente y no apto: color propio, distinto de vencida */
+:root{--cert:#3D7BFF;--noapto:#1F2329}.cert{--c:var(--cert)}.noapto{--c:var(--noapto)}
+.est.cert,.cvv.cert,.cods .cvi.cert,.don .cert{color:#1B4FC4}.cvv.cert{border-color:var(--cert)}.cvv.inter{color:var(--inter)}
+.cvv.noapto,.pill.venp.noapto{color:#fff;background:var(--noapto);border-color:var(--noapto)}.cods .cvi.noapto{color:var(--noapto)}.don .noapto,.don .cert{font-weight:600}.don .noapto{color:var(--noapto)}
+.avcer{border-color:var(--cert);color:#1B4FC4;background:#EEF3FF}
+.cal1{margin-top:6px}.cal1 span,.cal1 small{display:block}.cal1 a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;color:#00607f;text-decoration:underline;text-underline-offset:3px}.cal1 a .i{width:15px;height:15px}
