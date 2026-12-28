@@ -199,3 +199,7 @@ img[width="655"]{width:auto}
 .cvv.noapto,.pill.venp.noapto{color:#fff;background:var(--noapto);border-color:var(--noapto)}.cods .cvi.noapto{color:var(--noapto)}.don .noapto,.don .cert{font-weight:600}.don .noapto{color:var(--noapto)}
 .avcer{border-color:var(--cert);color:#1B4FC4;background:#EEF3FF}
 .cal1{margin-top:6px}.cal1 span,.cal1 small{display:block}.cal1 a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;color:#00607f;text-decoration:underline;text-underline-offset:3px}.cal1 a .i{width:15px;height:15px}
+
+/* F15: casillas pequeñas; ampliado se lee sin forzar la vista */
+.f9m.amp .f9h.f15{width:1700px}@media(min-width:1024px){.f9m.amp .f9h.f15{width:2100px}}
+@media(max-width:699px){.hbt i{display:none}}@media(max-width:350px){.hb1 .hbt button{padding:0 7px;font-size:13px}.hb1 .rme summary{min-width:44px;justify-content:center;padding:0;font-size:0;gap:0}}
