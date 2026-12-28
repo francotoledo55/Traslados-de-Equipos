@@ -10,9 +10,9 @@ const luego=w=>{W=w;if(!A||pide)return;pide=1;requestAnimationFrame(()=>{pide=0;
  if(a.v!==v){const d=niv(v)-niv(a.v),x=p||!d||a.v==='hecho'||v==='hecho'||a.v==='cargando'?0:d>0?22:-22;an(m,x?[{opacity:.15,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}]:[{opacity:.35},{opacity:1}],x?230:150)}
  if(p)return;
  /* la marca de la pestaña o sección se desliza a la elegida */
- let cam=0;for(const g of mar()){const o=a.m.find(o=>o.c===g.c);if(!g.b||!o||!o.r||o.k===g.k)continue;const nv=/\bnav\b/.test(g.c);if(!nv)cam=1;if(Math.abs(o.r.y-g.r.y)>4)continue;an(g.b,[{transform:`translateX(${o.r.x-g.r.x}px) scaleX(${o.r.w/g.r.w})`,transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],220,{pseudoElement:nv?'::before':'::after'})}
+ let cam=0;for(const g of mar()){const o=a.m.find(o=>o.c===g.c);if(!g.b||!o||!o.r||o.k===g.k)continue;const nv=/\bnav\b/.test(g.c);if(!nv)cam=1;if(g.c==='hbt')continue;if(Math.abs(o.r.y-g.r.y)>4)continue;an(g.b,[{transform:`translateX(${o.r.x-g.r.x}px) scaleX(${o.r.w/g.r.w})`,transformOrigin:'0 50%'},{transform:'none',transformOrigin:'0 50%'}],220,{pseudoElement:nv?'::before':'::after'})}
  if(a.v!==v)return;
- if(cam)for(const e of m.children)if(!e.matches('.hb,.search,.filw'))an(e,[{opacity:.35},{opacity:1}],150);
+ if(cam)for(const e of m.children)if(!e.matches('.hb,.hbt,.search,.filw'))an(e,[{opacity:.35},{opacity:1}],150);
  /* secciones que se abren: el contenido aparece y lo de abajo se corre, no salta */
  const E=ac(),alto=innerHeight;let ab=0,cie=1;for(const e of E){const o=a.e.get(lla(e)),on=e.getAttribute('aria-expanded')==='true';if(!o||o.on===on)continue;ab=1;if(on)cie=0;an([...e.children].reverse().find(i=>i.matches('.i')),[{transform:`rotate(${on?0:90}deg)`},{transform:`rotate(${on?90:0}deg)`}],180);if(on)for(let s=e.nextElementSibling;s;s=s.nextElementSibling)an(s,[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],220)}
  if(ab){let n=0;const ya=new Set;for(const e of E){const o=a.e.get(lla(e)),c=e.parentElement;if(!o||ya.has(c)||[...ya].some(z=>z.contains(c)))continue;ya.add(c);const r=caja(c),y=o.r.y-r.y;if(Math.abs(y)<2||(r.y>alto&&o.r.y>alto)||r.y+r.h<0||n++>9)continue;an(c,[{transform:`translateY(${Math.max(-alto,Math.min(alto,y))}px)`},{transform:'none'}],cie?180:240)}}
