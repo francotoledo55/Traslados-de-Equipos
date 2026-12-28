@@ -56,20 +56,22 @@ return{vista,ver,saca,zoom(){gr=!gr},otra(){L.v=null;Q.v=null},cambia(v){per=v},
 window.MODELO_F9=({R,D,lp})=>{
 const {fec}=R,X=[34,57,122,184,223,280,370,444,460,519,575,608,628,670,682,692,758.5],A=[26,26,31,31,57,18,57,...Array(9).fill(34)],Y=A.reduce((o,a)=>[...o,o[o.length-1]+a],[34]),NF=9,VERS='000',VIG='02/01/2025',COD='F9-LAB-PRO-002',sinT=s=>s&&s!=='Por confirmar'?s:'';
 const obsR=(x,h)=>{const r=(h.ret||{})[x.de]||{};return[x.dn&&'Con daño: '+x.dn,x.s==='Traspasado'&&`Transferido a ${x.rc||x.r2||''}${x.sig?', hoja '+x.sig:''}`,!x.f&&x.s==='No localizado'&&'No localizado',x.s==='Dado de baja'&&'Dado de baja',!x.f&&x.l2&&'Reubicado en '+x.l2,!x.f&&x.r2&&'Responsable: '+x.r2,x.f&&r.sd&&'Quien devolvió no firmó: ausente',x.f&&x.s!=='Traspasado'&&'Retornó el '+fec(x.f)].filter(Boolean).join('. ')};
-const casillas=(h,g)=>{const C=[],c=(x0,x1,r0,r1,t,o={})=>C.push({x0,x1,r0,r1,t:lp(t),z:12,...o}),m={c:1};
+/* moldes por cantidad: un renglón por tipo; si vuelven por partes, uno por cada retorno, con sus propias firmas */
+const filas=h=>{const G={},T={},o=[];for(const x of h.it||[]){if(!(D.sc(x.c)&&D.cant(x.c))){o.push(x);continue}const m=D.fam(x.c),k=[m,x.f,x.s,x.de,x.dn,x.l2,x.r2,x.sig,x.rc,x.dv].join('|');T[m]=(T[m]||0)+1;if(G[k])G[k].q++;else o.push(G[k]={...x,q:1,m})}for(const x of o)if(x.q)x.qt=T[x.m];return o};
+const casillas=(h,g)=>{const FI=filas(h),C=[],c=(x0,x1,r0,r1,t,o={})=>C.push({x0,x1,r0,r1,t:lp(t),z:12,...o}),m={c:1};
  c(34,184+39,0,1,'',{logo:1});c(223,628,0,1,'CONTROL DE ENTRADA Y SALIDA DE EQUIPO',{z:13,b:1,c:1});c(628,692,0,0,'Versión:',{z:8.5,c:1});c(692,758.5,0,0,VERS,{z:8.5,c:1});c(628,692,1,1,'Fecha de vigencia:',{z:8.5,c:1,p:9});c(692,758.5,1,1,VIG,{z:8.5,c:1});
  c(34,122,2,2,'Fecha de envío:');c(122,370,2,2,h.t?fec(h.t):'');c(370,460,2,2,'Código de proyecto:');c(460,575,2,2,h.cod);c(575,670,2,2,'Hoja N°:');c(670,758.5,2,2,h.num);
  c(34,122,3,3,'Lugar de salida:');c(122,370,3,3,h.sal);c(370,460,3,3,'Fecha de retorno:');c(460,758.5,3,3,h.n&&!h.ab?fec(Math.max(...h.it.map(x=>x.f||0),0)||h.t):h.lm?h.lm.split('-').reverse().join('/')+' (prevista)':'');
  c(34,122,4,4,'Proyecto asignado:');c(122,370,4,4,h.proy);c(370,460,4,4,'Lugar de llegada:');c(460,758.5,4,4,h.l);
  c(34,57,5,6,'N°',{c:1,p:1});c(57,184,5,6,'Equipo',m);c(184,280,5,6,'Código',m);c(280,519,5,5,'Al Salir el equipo',m);c(519,758.5,5,5,'Al retornar el equipo',m);
  const S=[[280,370,444,519],[519,608,682,758.5]];for(const o of S)['Observaciones','Nombre y firma de quien entrega','Nombre y firma de quien recibe'].forEach((t,i)=>c(o[i],o[i+1],6,6,t,{c:1,p:i===1?6:2}));
- for(let k=0;k<NF;k++){const r=7+k,x=(h.it||[])[g*NF+k],nu=h.num&&!h.n&&!k,q=x&&(h.ret||{})[x.de]||{};
-  c(34,57,r,r,x?g*NF+k+1:'',{c:1,p:1,n:1});c(57,184,r,r,x?x.nom:nu?'HOJA ANULADA':'',{z:11});c(184,280,r,r,x?(D.sc(x.c)?'Sin código visible':'CES-LAB-'+x.c):'',{z:11,c:1,p:2});
+ for(let k=0;k<NF;k++){const r=7+k,x=FI[g*NF+k],nu=h.num&&!h.n&&!k,q=x&&(h.ret||{})[x.de]||{};
+  c(34,57,r,r,x?g*NF+k+1:'',{c:1,p:1,n:1});c(57,184,r,r,x?x.nom:nu?'HOJA ANULADA':'',{z:11});c(184,280,r,r,x?(x.q?`Cantidad: ${x.q}${x.qt>x.q?` de ${x.qt}`:''}`:D.sc(x.c)?'Sin código visible':'CES-LAB-'+x.c):'',{z:11,c:1,p:2});
   const ob=x?[h.acta[0]==='T'&&`Transferido desde ${x.org?'hoja '+x.org:h.sal}`,!h.fe&&'Entrega sin firma'].filter(Boolean).join('. '):'';
   c(280,370,r,r,ob,{z:8,p:3});c(370,444,r,r,x?sinT(h.e):'',{f:x&&h.fe});c(444,519,r,r,x?h.a:'',{f:x&&h.fr});
   c(519,608,r,r,x?obsR(x,h):'',{z:8,p:3});c(608,682,r,r,x&&x.f?sinT(x.dv):'',{f:x&&x.f&&q.fe});c(682,758.5,r,r,x&&x.f?sinT(x.rc):'',{f:x&&x.f&&q.fr})}
  for(const q of C)if(q.r0>6&&'f'in q){q.z=7.5;q.c=1;q.p=2;q.ab=1}return C};
-const pags=h=>Math.max(1,Math.ceil((h.it||[]).length/NF));
+const pags=h=>Math.max(1,Math.ceil(filas(h).length/NF));
 /* líneas gruesas del formato: contorno, bajo el encabezado y bajo los datos generales */
 const GR=[[34,34,758.5,34],[34,Y[2],758.5,Y[2]],[34,Y[5],758.5,Y[5]],[34,Y[16],758.5,Y[16]],[34,34,34,Y[16]],[758.5,34,758.5,Y[16]]];
 return{COD,X,A,y0:34,casillas,pags,GR,MT:[0,2,5],MB:[1,4,15],ht:'f',acc:'f9',BL:{num:'',it:[],n:1,ab:1},vacio:'Sin hojas todavía. La primera se crea al firmarse una asignación a proyecto. Así se verá el formato:',firmas:h=>{for(const x of h.it||[])x.nom=R.nomC(x);return[h.fe,h.fr,...Object.values(h.ret||{}).flatMap(r=>[r.fe,r.fr])]}}};

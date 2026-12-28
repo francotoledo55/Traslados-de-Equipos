@@ -219,3 +219,11 @@ img[width="655"]{width:auto}
 .hbs{grid-column:1/-1;display:flex;align-items:stretch;min-width:0;border-bottom:1px solid var(--line)}.hb2 .hbs .search{flex:1;min-width:0;border:0}.hbs .rme{border-left:1px solid var(--line)}
 @media(min-width:1024px){.hbs{grid-column:auto;border-bottom:0;border-right:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){.hbt button{transition:none}.hbt button:active{transform:none}}
+
+/* moldes por cantidad */
+.mqs{display:grid;gap:8px;margin:0 0 14px}.mqs>.lab{margin:0}.mq{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:8px 10px}.mq.con{border-color:#00749E;background:#F1F9FD}
+.mqr{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center}.mqr>svg,.mqr>img{width:38px;height:38px}.mqr label b{display:block;font:600 14.5px/1.25 var(--f-head);color:var(--navy)}.mqr label small{display:block;margin-top:2px;font-size:13px;line-height:1.3;color:#4a5b70}
+.pn{display:grid;grid-template-columns:44px 50px 44px;gap:4px}.pn button{appearance:none;height:46px;border-radius:12px;border:1.5px solid #5a7796;background:#fff;color:#0D2A4E;font:600 23px/1 var(--f-head);cursor:pointer;transition:transform .14s ease-out}.pn button:active{transform:scale(.95)}.pn button:disabled{opacity:.35}.pn input{height:46px;width:100%;box-sizing:border-box;padding:0;text-align:center;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:600 20px var(--f-head);color:var(--navy)}.pn button:focus-visible,.pn input:focus-visible,.mqc:focus-visible{outline:3px solid var(--cyan-600,#00749E);outline-offset:1px}
+.mqc{appearance:none;display:flex;align-items:center;gap:7px;min-height:44px;margin-top:2px;padding:0 4px;border:0;background:none;font:600 14px var(--f-body);color:#00607f;cursor:pointer}.mqc .i{width:16px;height:16px}.mq .scb{padding:2px 0 4px}
+@media(max-width:350px){.mqr{grid-template-columns:34px minmax(0,1fr)}.mqr>svg,.mqr>img{width:34px;height:34px}.mqr .pn{grid-column:1/-1;grid-template-columns:1fr 1fr 1fr}}
+.btn+.mqs{margin-top:12px}
