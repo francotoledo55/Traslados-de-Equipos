@@ -288,3 +288,4 @@ textarea{width:100%;font:400 16px/1.4 var(--f-body);padding:12px;border:1.5px so
 .pill.pz.venc{background:#FDE7E5;color:#8E1B14}.pill.pz.hoy{background:#F8EBC4;color:#6B5200}.pill.pz.reco{background:#D9F1EF;color:#00625E}.pill.pz.luego{background:#F0E7FA;color:#4E2A7A}.pill.pz.sinf{background:#DDF1F9;color:#00607f}
 .devh{border-radius:18px;background:rgba(255,255,255,.8);padding:4px 14px;margin:0 0 16px}.devh li{grid-template-columns:26px minmax(0,1fr) auto}.devh .i{color:#1A7A54;width:22px;height:22px}.obx .labb{margin-top:18px}
 .dosf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.dosf .tomaf{margin:0;min-width:0;padding-inline:10px}@media(max-width:340px){.dosf{grid-template-columns:1fr}}
+.dosf.proc{pointer-events:none;opacity:.55}.dosf.proc::after{content:"Procesando foto…";grid-column:1/-1;text-align:center;font-weight:600}
