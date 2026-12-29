@@ -281,3 +281,4 @@ textarea{width:100%;font:400 16px/1.4 var(--f-body);padding:12px;border:1.5px so
 .mqc.vmas{margin:2px auto 0;text-decoration:underline;text-underline-offset:3px}
 .modal2{display:grid;gap:12px;margin:14px 0 12px}.modal2 .card{margin:0}
 .tickb.asi .tk-n{background:#1EB8E0;color:#06203a}.tk-m .tk-e{color:#00607f;font-weight:600}
+.queue.venq{background:#F4ECFB;border-color:#B99AD6;color:#3E2160;grid-template-columns:auto minmax(0,1fr)}.queue.venq>.i{color:#6B3FA0}.dos2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
