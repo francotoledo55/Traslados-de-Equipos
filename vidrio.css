@@ -289,3 +289,5 @@ textarea{width:100%;font:400 16px/1.4 var(--f-body);padding:12px;border:1.5px so
 .devh{border-radius:18px;background:rgba(255,255,255,.8);padding:4px 14px;margin:0 0 16px}.devh li{grid-template-columns:26px minmax(0,1fr) auto}.devh .i{color:#1A7A54;width:22px;height:22px}.obx .labb{margin-top:18px}
 .dosf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.dosf .tomaf{margin:0;min-width:0;padding-inline:10px}@media(max-width:340px){.dosf{grid-template-columns:1fr}}
 .dosf.proc{pointer-events:none;opacity:.55}.dosf.proc::after{content:"Procesando foto…";grid-column:1/-1;text-align:center;font-weight:600}
+.ri{background:rgba(255,255,255,.72);padding:10px 12px 10px 16px}.ri .i{width:16px;height:16px;color:#5a7796;flex:none}.tickb .ri small .tar{display:inline;font:inherit;font-weight:700;color:#A5281D}.tk-l:has(.ri){gap:8px}
+.pt .cq{min-width:44px;min-height:40px;font:700 17px var(--f-head);justify-content:center}.gr:has(>small:only-child){min-height:0}
