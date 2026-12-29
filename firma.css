@@ -6,3 +6,4 @@
 .fx .leq li.menos{border-color:#C96A00;background:#FFF6EA}.fx .leq li.menos small.av{color:#8F4A00;font-weight:600;display:block}
 .fx .field+.field{margin-top:12px}.fx .decl{margin:0 0 12px}.fx .btn{width:100%}.fx .btn+.btn{margin-top:10px}.fx .sig canvas{touch-action:none}
 .fx .ok2{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#DDF3E8;color:#14694A;margin:0 auto 12px}.fx .ok2 .i{width:34px;height:34px}.fx .fin{text-align:center}.fx .num{font:700 26px var(--f-head);color:var(--navy);margin:10px 0}
+.fx .danos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:12px;padding:12px;border-radius:14px;background:#FDEDEB;color:#7A1E15}.fx .danos b,.fx .danos span{display:block;line-height:1.4}.fx .danos .i{width:22px;height:22px}
