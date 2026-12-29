@@ -1,0 +1,8 @@
+/* página de firma para quien no tiene la app */
+.fx header{background:linear-gradient(135deg,#081B33,#0D3C66);color:#fff;padding:18px 16px;display:flex;align-items:center;gap:14px}.fx header img{height:48px;width:auto}.fx header h1{font:600 19px/1.2 var(--f-head);margin:0;color:#fff}
+.fx main{max-width:560px;margin:0 auto;padding:16px 14px 40px;display:grid;gap:14px}.fx .card{margin:0}
+.fx h2{font:600 21px/1.25 var(--f-head);color:var(--navy);margin:0 0 6px}.fx p{margin:0;color:#33475e;line-height:1.45}
+.fx .leq{list-style:none;margin:0;padding:0;display:grid;gap:8px}.fx .leq li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px}.fx .leq b{font:600 15.5px/1.3 var(--f-head);color:var(--navy);display:block}.fx .leq small{font-size:13.5px;color:#4a5b70}.fx .leq strong{font:600 22px var(--f-head);color:var(--navy);min-width:36px;text-align:center}
+.fx .leq li.menos{border-color:#C96A00;background:#FFF6EA}.fx .leq li.menos small.av{color:#8F4A00;font-weight:600;display:block}
+.fx .field+.field{margin-top:12px}.fx .decl{margin:0 0 12px}.fx .btn{width:100%}.fx .btn+.btn{margin-top:10px}.fx .sig canvas{touch-action:none}
+.fx .ok2{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#DDF3E8;color:#14694A;margin:0 auto 12px}.fx .ok2 .i{width:34px;height:34px}.fx .fin{text-align:center}.fx .num{font:700 26px var(--f-head);color:var(--navy);margin:10px 0}

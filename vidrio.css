@@ -280,3 +280,4 @@ textarea{width:100%;font:400 16px/1.4 var(--f-body);padding:12px;border:1.5px so
 .vfi{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}.vfi .nota,.vfi .escd{margin:0}
 .mqc.vmas{margin:2px auto 0;text-decoration:underline;text-underline-offset:3px}
 .modal2{display:grid;gap:12px;margin:14px 0 12px}.modal2 .card{margin:0}
+.tickb.asi .tk-n{background:#1EB8E0;color:#06203a}.tk-m .tk-e{color:#00607f;font-weight:600}
