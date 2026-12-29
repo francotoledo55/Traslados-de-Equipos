@@ -273,3 +273,9 @@ textarea{width:100%;font:400 16px/1.4 var(--f-body);padding:12px;border:1.5px so
 .hlle+.conf{margin-top:14px}.hlle+.nota{margin-top:12px}
 .mqr.cdan{grid-template-columns:minmax(0,1fr) auto;margin-bottom:10px}.lis+.btn{margin-top:10px}
 .nota+.mqs{margin-top:12px}
+/* conteo de quien recibe: pendiente blanco, coincide verde, no coincide naranja, corregido azul */
+.mq.ver{padding:10px}.mq.ver.vok{border-color:#1E8A5F;background:#F0FAF5}.mq.ver.vno{border-color:#C96A00;background:#FFF6EA}.mq.ver.vco{border-color:#00749E;background:#EEF8FD}
+.ver .mqr small.av{font-weight:600}.vok .mqr small.av{color:#14694A}.vno .mqr small.av{color:#8F4A00}.vco .mqr small.av{color:#00607f}
+.ver>.nota,.ver .scb .nota{margin-top:8px}.ver .scs.vch{margin:8px 0 4px}.vch button.no{background:#00607f;border-color:#00607f;color:#fff;text-decoration:line-through}.vch button:not(.no){background:#fff;color:#0D2A4E;border-color:#5a7796}
+.vfi{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}.vfi .nota,.vfi .escd{margin:0}
+.mqc.vmas{margin:2px auto 0;text-decoration:underline;text-underline-offset:3px}
