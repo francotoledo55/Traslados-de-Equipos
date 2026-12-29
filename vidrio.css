@@ -263,3 +263,4 @@ img[width="655"]{width:auto}
 .hcfin .mi{width:16px;height:16px;margin:3px 9px 0;background:#2B333B}.hcfin.hcab .mi{background:#fff;border:2.5px dashed #00749E;box-sizing:border-box}.hcfin b{font:600 14px/1.5 var(--f-body);color:#2B333B}.hcfin.hcab b{color:#00566F}
 .hmpq.fnl{background:#FBE6E4;color:#8E1B14}
 .hmps{display:flex}.hcap .hmpq{justify-self:start}.hcap .mi{display:grid;place-items:center}.hcap .mi .i{width:17px;height:17px}
+.f9m{touch-action:pan-x pan-y pinch-zoom}.f9h{-webkit-user-select:none;user-select:none;cursor:zoom-in}.amp .f9h{cursor:zoom-out}.f9n{margin:8px 4px 0;font-size:13.5px;color:#3d5066}
