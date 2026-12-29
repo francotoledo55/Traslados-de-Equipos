@@ -279,3 +279,4 @@ textarea{width:100%;font:400 16px/1.4 var(--f-body);padding:12px;border:1.5px so
 .ver>.nota,.ver .scb .nota{margin-top:8px}.ver .scs.vch{margin:8px 0 4px}.vch button.no{background:#00607f;border-color:#00607f;color:#fff;text-decoration:line-through}.vch button:not(.no){background:#fff;color:#0D2A4E;border-color:#5a7796}
 .vfi{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}.vfi .nota,.vfi .escd{margin:0}
 .mqc.vmas{margin:2px auto 0;text-decoration:underline;text-underline-offset:3px}
+.modal2{display:grid;gap:12px;margin:14px 0 12px}.modal2 .card{margin:0}
