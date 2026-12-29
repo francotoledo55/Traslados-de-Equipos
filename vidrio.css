@@ -287,3 +287,4 @@ textarea{width:100%;font:400 16px/1.4 var(--f-body);padding:12px;border:1.5px so
 .pzh.venc{--pz:#B3261E;--pt:#8E1B14}.pzh.hoy{--pz:#C9A227;--pt:#6B5200}.pzh.reco{--pz:#0E7C78;--pt:#00625E}.pzh.luego{--pz:#6B3FA0;--pt:#4E2A7A}.pzh.sinf{--pz:#00749E;--pt:#00607f}.pzh.dev{--pz:#1E8A5F;--pt:#14694A}
 .pill.pz.venc{background:#FDE7E5;color:#8E1B14}.pill.pz.hoy{background:#F8EBC4;color:#6B5200}.pill.pz.reco{background:#D9F1EF;color:#00625E}.pill.pz.luego{background:#F0E7FA;color:#4E2A7A}.pill.pz.sinf{background:#DDF1F9;color:#00607f}
 .devh{border-radius:18px;background:rgba(255,255,255,.8);padding:4px 14px;margin:0 0 16px}.devh li{grid-template-columns:26px minmax(0,1fr) auto}.devh .i{color:#1A7A54;width:22px;height:22px}.obx .labb{margin-top:18px}
+.dosf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.dosf .tomaf{margin:0;min-width:0;padding-inline:10px}@media(max-width:340px){.dosf{grid-template-columns:1fr}}
