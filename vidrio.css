@@ -271,3 +271,5 @@ button.tk{appearance:none;width:100%;border:0;text-align:left;font:inherit;color
 textarea{width:100%;font:400 16px/1.4 var(--f-body);padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical}textarea:focus-visible{outline:3px solid #00749E;outline-offset:1px}
 .cfm.rv-conforme{background:#E5F4EC;color:#14603F}.cfm.rv-pendiente{color:#4F2A8C}.cfm.rv-diferencia{color:#8F3D06}.cfm.rv-atendida{background:#E4E7EA;color:#2B333B}
 .hlle+.conf{margin-top:14px}.hlle+.nota{margin-top:12px}
+.mqr.cdan{grid-template-columns:minmax(0,1fr) auto;margin-bottom:10px}.lis+.btn{margin-top:10px}
+.nota+.mqs{margin-top:12px}
