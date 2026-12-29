@@ -227,3 +227,18 @@ img[width="655"]{width:auto}
 .mqc{appearance:none;display:flex;align-items:center;gap:7px;min-height:44px;margin-top:2px;padding:0 4px;border:0;background:none;font:600 14px var(--f-body);color:#00607f;cursor:pointer}.mqc .i{width:16px;height:16px}.mq .scb{padding:2px 0 4px}
 @media(max-width:350px){.mqr{grid-template-columns:34px minmax(0,1fr)}.mqr>svg,.mqr>img{width:34px;height:34px}.mqr .pn{grid-column:1/-1;grid-template-columns:1fr 1fr 1fr}}
 .btn+.mqs{margin-top:12px}
+
+/* cantidad para todo, QR en segundo plano */
+.busq{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;align-items:center;margin:6px 0 10px}.busq .search{margin:0}
+.escq{appearance:none;width:48px;height:48px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:#4a5b70;cursor:pointer}.escq .i{width:20px;height:20px}
+.escd{display:flex;justify-content:flex-end;margin:-4px 0 6px}.escd button{appearance:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;border:0;background:none;font:600 14px var(--f-body);color:#4a5b70;cursor:pointer}.escd .i{width:17px;height:17px}
+.escq:active,.escd button:active{transform:scale(.97)}.escq:focus-visible,.escd button:focus-visible{outline:3px solid #00749E;outline-offset:1px}
+.mqc.pide{color:#8F3D06}.mq.baja{border-color:#C2560C;background:#FFF6EF}
+.area .mqs{margin:4px 0 10px}
+/* salida sin encargado */
+.seg2.dos{grid-template-columns:1fr 1fr;margin:0 0 4px}
+.done.esp{background:#F1F9FD;border-color:#8CCBE2}.done.esp .ok{background:#DDF1F9;color:#00607f}
+.done.esp.ta,.done.av{background:#FDF6E3;border-color:#D9BE6B}.done.esp.ta .ok,.done.av .ok{background:#F8EBC4;color:#6B5200}
+.done h2{font:600 21px/1.25 var(--f-head);color:var(--navy);margin:0 0 6px}.done p{margin:0;color:#33475e}.done p.nota{margin-top:10px}
+.avq{background:#F1F9FD;border-color:#8CCBE2;color:var(--navy)}
+@media(max-width:350px){.scv{flex-wrap:wrap;grid-template-columns:1fr 1fr 1fr}.scv label{flex:1 1 100%;grid-column:1/-1}}
