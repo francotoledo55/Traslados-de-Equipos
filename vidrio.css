@@ -299,3 +299,12 @@ textarea{width:100%;font:400 16px/1.4 var(--f-body);padding:12px;border:1.5px so
 .pan .lt small{display:block;line-height:1.35;margin-top:1px}.pan .lt b{line-height:1.25}
 .dosq .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ubi .chips{display:grid;gap:8px;margin-top:14px}.dosq .vchip,.ubi .vchip{width:100%;text-align:left;min-height:56px}.cuh{margin-top:12px}.pzs .pc .an{margin-top:2px}
 .duo .btn>span{text-align:left;line-height:1.2;min-width:0}
+/* muestras en proyecto */
+.tickb.rec .tk{grid-template-areas:"d m m" "g g g" "f f f"}
+.tk-g{grid-area:g;list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}.tk-g>li{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;font-size:14.5px;line-height:1.35;color:var(--ink)}.tk-g>li>span{min-width:0;overflow-wrap:anywhere}.tk-g small{grid-column:1/-1;font-size:13.5px;color:var(--muted)}
+.em{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font:600 13px var(--f-body);white-space:nowrap}.em .i{width:14px;height:14px}.em.cur{background:#DFEBF7;color:#174A7A}.em.lis{background:#1A7A54;color:#fff}.em.sin{background:#E6EAEF;color:#46546A}
+.tickb.rec .lc-fix.suave{color:#46546A;font-weight:500}
+.mue3 .chips{grid-template-columns:1fr}.mue3 .vchip{min-height:54px}
+.avm{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:14.5px;color:var(--ink)}.avm li{display:flex;gap:8px;align-items:center}.avm .i{width:16px;height:16px;flex:none;color:#1F5F99}.avm b{color:var(--navy)}
+.card>.lis+.tk-g{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.cta.cth{grid-template-columns:1fr auto auto}.cth small{color:var(--muted)}
