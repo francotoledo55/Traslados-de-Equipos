@@ -298,3 +298,4 @@ textarea{width:100%;font:400 16px/1.4 var(--f-body);padding:12px;border:1.5px so
 .pt .cq{min-width:44px;min-height:40px;font:700 17px var(--f-head);justify-content:center}.gr:has(>small:only-child){min-height:0}
 .pan .lt small{display:block;line-height:1.35;margin-top:1px}.pan .lt b{line-height:1.25}
 .dosq .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ubi .chips{display:grid;gap:8px;margin-top:14px}.dosq .vchip,.ubi .vchip{width:100%;text-align:left;min-height:56px}.cuh{margin-top:12px}.pzs .pc .an{margin-top:2px}
+.duo .btn>span{text-align:left;line-height:1.2;min-width:0}
