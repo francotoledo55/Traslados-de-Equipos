@@ -308,3 +308,4 @@ textarea{width:100%;font:400 16px/1.4 var(--f-body);padding:12px;border:1.5px so
 .avm{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:14.5px;color:var(--ink)}.avm li{display:flex;gap:8px;align-items:center}.avm .i{width:16px;height:16px;flex:none;color:#1F5F99}.avm b{color:var(--navy)}
 .card>.lis+.tk-g{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .cta.cth{grid-template-columns:1fr auto auto}.cth small{color:var(--muted)}
+.ambq{margin-top:12px;padding:12px 14px;border-radius:16px;background:#EAF2F9}.ambq .mqr{display:flex;align-items:center;justify-content:space-between;gap:10px}.ambq .mqr b{font:600 16px/1.3 var(--f-body);color:var(--navy)}.ambq output{min-width:44px;text-align:center;font:600 20px var(--f-head);color:var(--navy);align-self:center}.ambq .lab{margin:10px 0 8px}.amr{margin:10px 0 0;font-size:15px;color:var(--ink)}.amr b{color:var(--navy)}
