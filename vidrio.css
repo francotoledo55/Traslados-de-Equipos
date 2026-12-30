@@ -322,3 +322,5 @@ button.dejp-s:focus-visible,.dejp-c:focus-visible{outline:3px solid #00749E;outl
 .dejp-f{display:flex;gap:8px;margin-top:auto}.dejp-f .btn{flex:1;min-height:50px}.dejp-c{min-height:50px;padding:0 12px;border:0;background:none;border-radius:14px;color:#00607f;font:600 15px var(--f-body);cursor:pointer}
 @media(max-width:379px){.dejp-p{padding-inline:12px}.dejp-e{grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding-right:14px}.dejp-e .art-e{width:52px;height:52px}.dejp-s{padding-inline:12px;gap:7px}}
 @media(prefers-reduced-motion:reduce){.dejp-s .ba i{animation:none}}
+.dejp-s.ya{background:#fff;color:#00607f;box-shadow:inset 0 0 0 1.5px #9CCFE3;border-radius:0 0 16px 16px}button.dejp-s.ya:active{background:#EAF6FB}
+.avya{display:flex;gap:9px;align-items:flex-start;margin:12px 0;padding:11px 13px;border-radius:14px;background:#D3E4F4;color:#174A7A;font-size:15px;line-height:1.35}.avya .i{flex:none;width:18px;height:18px;margin-top:1px}
