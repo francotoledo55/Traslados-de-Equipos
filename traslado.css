@@ -1,6 +1,6 @@
 /* Traslado de equipos: usa la línea gráfica de Combustible CES (base.css) */
-:root{color-scheme:light;--side:236px;--disp:#1A7A54;--diario:#00749E;--obra:#6A4BB5;--atraso:#B33A2E;--revision:#6B4423;--vencida:#BE2F78;--calib:#56657A;--aclarar:#C9A227}
-.disp{--c:var(--disp)}.diario{--c:var(--diario)}.obra{--c:var(--obra)}.atraso{--c:var(--atraso)}.revision{--c:var(--revision)}.vencida{--c:var(--vencida)}.calib{--c:var(--calib)}.aclarar{--c:var(--aclarar)}
+:root{color-scheme:light;--side:236px;--disp:#1A7A54;--diario:#00749E;--obra:#6A4BB5;--atraso:#B33A2E;--revision:#6B4423;--vencida:#BE2F78;--calib:#56657A;--aclarar:#C9A227;--sinver:#6F7D0A}
+.disp{--c:var(--disp)}.diario{--c:var(--diario)}.obra{--c:var(--obra)}.atraso{--c:var(--atraso)}.revision{--c:var(--revision)}.vencida{--c:var(--vencida)}.calib{--c:var(--calib)}.aclarar{--c:var(--aclarar)}.sinver{--c:var(--sinver)}
 body{overflow-x:clip}.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.art-e{width:44px;height:44px;display:block;flex:none}
 p{margin:0}.nota{color:var(--muted);font-size:14.5px}.sr{clip-path:inset(50%)}
 .top img{height:36px;display:block}.top .who span{font-size:14px}
