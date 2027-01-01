@@ -330,5 +330,5 @@ button.dejp-s:focus-visible,.dejp-c:focus-visible{outline:3px solid #00749E;outl
 .pat{display:grid;gap:10px;margin:0 0 16px}.pat h2{display:flex;align-items:center;gap:8px;margin:2px 4px 0;font-size:17px;color:var(--navy,#0D2A4E)}.pat h2 b{min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;background:#0D2A4E;color:#fff;font-size:14px}.pat .queue{margin:0}
 .rept{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:0 0 16px;padding:11px 14px;border:1.5px solid #00749E;border-radius:16px;background:rgba(0,174,239,.09);color:#0D2A4E;font:inherit;text-align:left;transition:transform .14s ease-out}.rept:active{transform:scale(.98)}.rept>svg{flex:none;width:22px;height:22px;color:#00749E}.rept span{flex:1;min-width:0}.rept b,.rept small{display:block}.rept b{font-size:17px;font-family:inherit}.rept small{margin-top:2px;font-size:14px;color:#44566C}
 
-.ri .dsd,.lt .dsd{display:block;margin-top:2px;color:#00607f;font-weight:600}
+.ri .dsd,.lt .dsd,.qn .dsd{display:block;margin-top:2px;color:#00607f;font-weight:600}
 .tickb.tec .tk-n{background:#00749E;color:#fff}
